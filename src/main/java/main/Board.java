@@ -411,7 +411,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x != Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) {
 
                 direction = 1;
 
@@ -435,7 +435,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND * Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
                     inGame = false;
                     message = "Invasion!";
                 }
