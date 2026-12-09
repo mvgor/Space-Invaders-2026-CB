@@ -136,13 +136,13 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); //Se ha cambiado el - por un +
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); //DEF-6: Se ha cambiado el - por un +
                 this.aliens.add(alien);
             }
         }
 
         this.player = new Player();
-        this.shot = new Shot();
+        this.shot = new Shot(this.player.getX(), this.player.getY()); // DEF-6: Se ha cambiado el constructor Shot() por Shot(int x, int y)
     }
 
     /**
@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) { // DEF-7: Cambio del signo <= a ==
 
             inGame = false;
             timer.stop();
@@ -362,11 +362,14 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {
-                deaths++;
+                //deaths++;
+                this.shot.die(); //DEF-8: Se ha cambiado deaths++ (muerte de aliens) a shot.die() (muerte de shot)
             } else {
                 this.shot.setY(y);
 
             }
+        }else{ //DEF-8: Se añade la lógica para inicializar un nuevo disparo cuando shot no es visible
+            this.shot = new Shot(this.player.getX(), this.player.getY());
         }
     }
 
@@ -478,9 +481,9 @@ public class Board extends JPanel {
 
         for (Alien alien : this.aliens) {
 
-            //int rand = generator.nextInt(15);
+            int rand = generator.nextInt(15);
             //int rand = -1;
-            int rand = Commons.CHANCE;
+            //int rand = Commons.CHANCE;
             Alien.Bomb bomb = alien.getBomb();
 
             if (rand == Commons.CHANCE && alien.isVisible() && bomb.isDestroyed()) {
@@ -511,7 +514,7 @@ public class Board extends JPanel {
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() / Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//Cambiamos la división por una suma
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 
