@@ -44,8 +44,8 @@ public class Alien extends Sprite {
      * y su posición es válida dentro del tablero de juego.</dd></dl>
      */
      private void initAlien(int x, int y) {
-        this.x = x; // Antes estaba dentro del else, ahora a principio del metodo
-        this.y = y; // Antes estaba dentro del else, ahora a principio del metodo
+        this.x = x; // DEF-1: Antes estaba dentro del else, ahora a principio del metodo
+        this.y = y; // DEF-1: Antes estaba dentro del else, ahora a principio del metodo
         if (x> Commons.BOARD_WIDTH){
             this.x = Commons.BOARD_WIDTH;
         } if (x<0){
