@@ -165,7 +165,7 @@ public class BoardTest {
 
                 if (!listaAliens.get(i).getBomb().isDestroyed()) {
                     assertEquals(listaAliens.get(i).getX(), listaAliens.get(i).getBomb().getX());
-                    assertEquals(listaAliens.get(i).getY(), listaAliens.get(i).getBomb().getY());
+                    assertEquals(listaAliens.get(i).getY()+Commons.BOMB_SPEED, listaAliens.get(i).getBomb().getY());
                 }
             }
 
