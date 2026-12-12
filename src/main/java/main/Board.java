@@ -414,7 +414,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // DEF-9: Cambio del signo != a <=
 
                 direction = 1;
 
@@ -438,7 +438,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // DEF-9: Cambio del signo * a -
                     inGame = false;
                     message = "Invasion!";
                 }
