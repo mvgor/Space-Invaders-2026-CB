@@ -458,51 +458,38 @@ public class Board extends JPanel {
      */
     private void update_bomb(){
         var generator = new Random();
-
         for (Alien alien : this.aliens) {
-
             int rand = generator.nextInt(15);
             //int rand = -1;
             //int rand = Commons.CHANCE;
             Alien.Bomb bomb = alien.getBomb();
-
             if (rand == Commons.CHANCE && alien.isVisible() && bomb.isDestroyed()) {
-
                 bomb.setDestroyed(false);
                 bomb.setX(alien.getX());
                 bomb.setY(alien.getY());
             }
-
             int bombX = bomb.getX();
             int bombY = bomb.getY();
             int playerX = this.player.getX();
             int playerY = this.player.getY();
-
             if (this.player.isVisible() && !bomb.isDestroyed()) {
-
                 if (bombX >= (playerX)
                         && bombX <= (playerX + Commons.PLAYER_WIDTH)
                         && bombY >= (playerY)
                         && bombY <= (playerY + Commons.PLAYER_HEIGHT)) {
-
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
                     this.shot.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
-
             if (!bomb.isDestroyed()) {
-
                 bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//Cambiamos la división por una suma
-
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
-
                     bomb.setDestroyed(true);
                 }
             }
         }
-
     }
 
     /**
