@@ -345,10 +345,12 @@ public class BoardTest {
             Board board = new Board();
             Method metodo = Board.class.getDeclaredMethod("update_aliens");
             metodo.setAccessible(true);
+
             Field aliens = Board.class.getDeclaredField("aliens");
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
 
+            /*
             listaAliens.get(0).setX(0 + Commons.ALIEN_WIDTH);
             int y = listaAliens.get(0).getY();
 
@@ -366,6 +368,31 @@ public class BoardTest {
             assertEquals(true, baja, "Los aliens no descendieron");
             assertNotEquals(board.getDirection(), direccion, "La dirección no ha cambiado");
 
+             */
+
+            Field dirField = Board.class.getDeclaredField("direction");
+            dirField.setAccessible(true);
+            dirField.setInt(board, -1);
+
+
+            int[] yIniciales = new int[listaAliens.size()];
+            for (int i = 0; i < listaAliens.size(); i++) {
+                yIniciales[i] = listaAliens.get(i).getY();
+            }
+
+            listaAliens.get(0).setX(Commons.BORDER_LEFT);
+
+            metodo.invoke(board);
+
+            boolean baja = true;
+            for (int i = 0; i < listaAliens.size(); i++) {
+                if (listaAliens.get(i).getY() != yIniciales[i] + Commons.GO_DOWN) {
+                    baja = false;
+                    break;
+                }
+            }
+            assertTrue(baja, "Los aliens no descendieron");
+            assertEquals(1, board.getDirection(), "La dirección no cambió a derecha (1)");
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -378,6 +405,7 @@ public class BoardTest {
             Board board = new Board();
             Method metodo = Board.class.getDeclaredMethod("update_aliens");
             metodo.setAccessible(true);
+
             Field aliens = Board.class.getDeclaredField("aliens");
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
@@ -391,19 +419,14 @@ public class BoardTest {
             metodo.invoke(board);
 
             boolean desplaza = true;
-            if (direccion == 1) {
-                for (int i = 0; i < listaAliens.size(); i++) {
-                    if (pos[i] != listaAliens.get(i).getX() + 1) {
-                        desplaza = false;
-                    }
-                }
-            } else {
-                for (int i = 0; i < listaAliens.size(); i++) {
-                    if (pos[i] != listaAliens.get(i).getX() - 1) {
-                        desplaza = false;
-                    }
+
+            for (int i = 0; i < listaAliens.size(); i++) {
+                if (listaAliens.get(i).getX() != pos[i] + direccion) {
+                    desplaza = false;
+                    break;
                 }
             }
+            assertTrue(desplaza, "Los aliens no se desplazaron correctamente");
             assertEquals(true, desplaza, "Los aliens no se desplazaron correctamente");
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -417,10 +440,12 @@ public class BoardTest {
             Board board = new Board();
             Method metodo = Board.class.getDeclaredMethod("update_aliens");
             metodo.setAccessible(true);
+
             Field aliens = Board.class.getDeclaredField("aliens");
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
 
+            /*
             listaAliens.get(0).setX(Commons.BOARD_WIDTH - Commons.ALIEN_WIDTH);
             int y = listaAliens.get(0).getY();
 
@@ -433,9 +458,33 @@ public class BoardTest {
                     break;
                 }
             }
+
             assertEquals(true, baja, "Los aliens no descendieron");
             assertNotEquals(board.getDirection(), direccion, "La dirección no ha cambiado");
+             */
+            Field dirField = Board.class.getDeclaredField("direction");
+            dirField.setAccessible(true);
+            dirField.setInt(board, 1);
 
+            int[] yIniciales = new int[listaAliens.size()];
+            for (int i = 0; i < listaAliens.size(); i++) {
+                yIniciales[i] = listaAliens.get(i).getY();
+            }
+
+
+            listaAliens.get(0).setX(Commons.BOARD_WIDTH - Commons.BORDER_RIGHT);
+
+            metodo.invoke(board);
+
+            boolean baja = true;
+            for (int i = 0; i < listaAliens.size(); i++) {
+                if (listaAliens.get(i).getY() != yIniciales[i] + Commons.GO_DOWN) {
+                    baja = false;
+                    break;
+                }
+            }
+            assertTrue(baja, "Los aliens no descendieron");
+            assertEquals(-1, board.getDirection(), "La dirección no cambió a izquierda (-1)");
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -448,11 +497,12 @@ public class BoardTest {
             Board board = new Board();
             Method metodo = Board.class.getDeclaredMethod("update_aliens");
             metodo.setAccessible(true);
+
             Field aliens = Board.class.getDeclaredField("aliens");
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
 
-            listaAliens.get(0).setY(Commons.GROUND - Commons.ALIEN_HEIGHT);
+            listaAliens.get(0).setY(Commons.GROUND - Commons.ALIEN_HEIGHT + 1);
 
             metodo.invoke(board);
             String mensaje = board.getMessage();

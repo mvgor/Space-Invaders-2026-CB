@@ -400,28 +400,41 @@ public class Board extends JPanel {
         for (Alien alien : this.aliens) {
             int x = alien.getX();
             if (x >= Commons.BOARD_WIDTH - Commons.BORDER_RIGHT && direction != -1) {
+
                 direction = -1;
+
                 Iterator<Alien> i1 = this.aliens.iterator();
                 while (i1.hasNext()) {
                     Alien a2 = i1.next();
                     a2.setY(a2.getY() + Commons.GO_DOWN);
                 }
             }
-            if (x <= Commons.BORDER_LEFT && direction != 1) {
+
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // DEF-9: Cambio del signo != a <=
+
                 direction = 1;
+
                 Iterator<Alien> i2 = this.aliens.iterator();
+
                 while (i2.hasNext()) {
+
                     Alien a = i2.next();
                     a.setY(a.getY() + Commons.GO_DOWN);
                 }
             }
         }
+
         Iterator<Alien> it = this.aliens.iterator();
+
         while (it.hasNext()) {
+
             Alien alien = it.next();
+
             if (alien.isVisible()) {
+
                 int y = alien.getY();
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
+
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // DEF-9: Cambio del signo * a -
                     inGame = false;
                     message = "Invasion!";
                 }
