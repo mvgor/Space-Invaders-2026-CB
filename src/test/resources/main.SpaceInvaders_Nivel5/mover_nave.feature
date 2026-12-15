@@ -25,12 +25,12 @@ Feature: Movimiento de la nave del jugador
     Scenario: Mover la nave hacia la derecha
       Given la nave espacial inicializada en el tablero
       When el jugador pulsa la tecla "VK_RIGHT"
-      Then la coordenada X de la nave aumenta respecto a su posición inicial
+      Then la coordenada X de la nave aumenta respecto a su posición actual
 
     Scenario: Mover la nave hacia la izquierda
       Given la nave espacial en una posición central del tablero
       When el jugador pulsa la tecla "VK_LEFT"
-      Then la coordenada X de la nave disminuye respecto a su posición inicial
+      Then la coordenada X de la nave disminuye respecto a su posición actual
 
   Rule: Restricción de límites del tablero
 

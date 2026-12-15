@@ -49,13 +49,13 @@ public class US1_MoverNave_StepDefinition {
         player.act(); // Ejecuta el desplazamiento horizontal de la nave
     }
 
-    @Then("la coordenada X de la nave aumenta respecto a su posición inicial")
-    public void la_coordenada_x_de_la_nave_aumenta_respecto_a_su_posicion_inicial() {
+    @Then("la coordenada X de la nave aumenta respecto a su posición actual")
+    public void la_coordenada_x_de_la_nave_aumenta_respecto_a_su_posicion_actual() {
         assertTrue(player.getX() > xInicial);
     }
 
-    @Then("la coordenada X de la nave disminuye respecto a su posición inicial")
-    public void la_coordenada_x_de_la_nave_disminuye_respecto_a_su_posicion_inicial() {
+    @Then("la coordenada X de la nave disminuye respecto a su posición actual")
+    public void la_coordenada_x_de_la_nave_disminuye_respecto_a_su_posicion_actual() {
         assertTrue(player.getX() < xInicial);
     }
 
