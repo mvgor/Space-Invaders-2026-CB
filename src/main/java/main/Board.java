@@ -362,7 +362,6 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {
-                //deaths++;
                 this.shot.die(); //DEF-8: Se ha cambiado deaths++ (muerte de aliens) a shot.die() (muerte de shot)
             } else {
                 this.shot.setY(y);
