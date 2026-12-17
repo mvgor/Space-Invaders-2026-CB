@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2026-12-17T10:46:26.213065500Z</date>
+  <millis>1797504386213</millis>
+  <nanos>65500</nanos>
+  <sequence>0</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>gameInit</method>
+  <thread>1</thread>
+  <message>Estado del juego antes de ejecutar gameInit():
+Aliens: null
+Player: null
+Shot: null
+</message>
+</record>
+<record>
+  <date>2026-12-17T10:46:26.264401600Z</date>
+  <millis>1797504386264</millis>
+  <nanos>401600</nanos>
+  <sequence>1</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>gameInit</method>
+  <thread>1</thread>
+  <message>Estado del juego después de inicializar aliens:
+Alien 0: (150, 5)
+	Bomb del alien 0: (150, 5)
+		destroyed: true
+Alien 1: (168, 5)
+	Bomb del alien 1: (168, 5)
+		destroyed: true
+Alien 2: (186, 5)
+	Bomb del alien 2: (186, 5)
+		destroyed: true
+Alien 3: (204, 5)
+	Bomb del alien 3: (204, 5)
+		destroyed: true
+Alien 4: (222, 5)
+	Bomb del alien 4: (222, 5)
+		destroyed: true
+Alien 5: (240, 5)
+	Bomb del alien 5: (240, 5)
+		destroyed: true
+Alien 6: (150, 23)
+	Bomb del alien 6: (150, 23)
+		destroyed: true
+Alien 7: (168, 23)
+	Bomb del alien 7: (168, 23)
+		destroyed: true
+Alien 8: (186, 23)
+	Bomb del alien 8: (186, 23)
+		destroyed: true
+Alien 9: (204, 23)
+	Bomb del alien 9: (204, 23)
+		destroyed: true
+Alien 10: (222, 23)
+	Bomb del alien 10: (222, 23)
+		destroyed: true
+Alien 11: (240, 23)
+	Bomb del alien 11: (240, 23)
+		destroyed: true
+Alien 12: (150, 41)
+	Bomb del alien 12: (150, 41)
+		destroyed: true
+Alien 13: (168, 41)
+	Bomb del alien 13: (168, 41)
+		destroyed: true
+Alien 14: (186, 41)
+	Bomb del alien 14: (186, 41)
+		destroyed: true
+Alien 15: (204, 41)
+	Bomb del alien 15: (204, 41)
+		destroyed: true
+Alien 16: (222, 41)
+	Bomb del alien 16: (222, 41)
+		destroyed: true
+Alien 17: (240, 41)
+	Bomb del alien 17: (240, 41)
+		destroyed: true
+Alien 18: (150, 59)
+	Bomb del alien 18: (150, 59)
+		destroyed: true
+Alien 19: (168, 59)
+	Bomb del alien 19: (168, 59)
+		destroyed: true
+Alien 20: (186, 59)
+	Bomb del alien 20: (186, 59)
+		destroyed: true
+Alien 21: (204, 59)
+	Bomb del alien 21: (204, 59)
+		destroyed: true
+Alien 22: (222, 59)
+	Bomb del alien 22: (222, 59)
+		destroyed: true
+Alien 23: (240, 59)
+	Bomb del alien 23: (240, 59)
+		destroyed: true
+</message>
+</record>
+<record>
+  <date>2026-12-17T10:46:26.285626900Z</date>
+  <millis>1797504386285</millis>
+  <nanos>626900</nanos>
+  <sequence>2</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>gameInit</method>
+  <thread>1</thread>
+  <message>Estado del juego después de inicializar player:
+Player: (179, 280)
+</message>
+</record>
+<record>
+  <date>2026-12-17T10:46:26.287631700Z</date>
+  <millis>1797504386287</millis>
+  <nanos>631700</nanos>
+  <sequence>3</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>gameInit</method>
+  <thread>1</thread>
+  <message>Estado del juego después de inicializar shot:
+Shot: (185, 279)
+	visible: true
+</message>
+</record>
+</log>

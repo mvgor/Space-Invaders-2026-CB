@@ -1,5 +1,6 @@
 package main;
 
+import SpaceInvaders_Nivel4.LoggerSingleton;
 import space_invaders.sprites.Alien;
 import space_invaders.sprites.Player;
 import space_invaders.sprites.Shot;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+import java.util.logging.Logger;
 
 /**
  * {@summary Tablero principal del juego Space Invaders que gestiona la lógica del juego y la interfaz gráfica.}
@@ -109,7 +111,7 @@ public class Board extends JPanel {
         timer = new Timer(Commons.DELAY, new GameCycle());
         timer.start();
 
-        gameInit();
+        //gameInit(); TODO: PREGUNTAR A ELVIRA
     }
 
     /**
@@ -129,8 +131,22 @@ public class Board extends JPanel {
      * {@link space_invaders.sprites.Shot} inicializado. Todos los elementos quedan listos para la interacción.</dd></dl>
      */
     private void gameInit() {
+        StringBuilder sb = new StringBuilder();
+        LoggerSingleton loggerSingleton = LoggerSingleton.getLoggerSingleton();
+        loggerSingleton.setHandler("logsGameInit.xml");
+        Logger logger = loggerSingleton.getLogger();
+
+        sb.append("Estado del juego antes de ejecutar gameInit():\n");
+        sb.append("Aliens: "+ this.aliens+"\n");
+        sb.append("Player: "+ this.player+"\n");
+        sb.append("Shot: "+ this.shot+"\n");
+
+        logger.info(sb.toString());
+        sb = new StringBuilder();
+        sb.append("Estado del juego después de inicializar aliens:\n");
 
         this.aliens = new ArrayList<>();
+        int cont = 0;
 
         for (int i = 0; i < Commons.ALIEN_ROWS; i++) {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
@@ -138,11 +154,30 @@ public class Board extends JPanel {
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
                         Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); //DEF-6: Se ha cambiado el - por un +
                 this.aliens.add(alien);
+
+                sb.append("Alien "+cont+": ("+alien.getX()+", "+alien.getY()+")\n");
+                if (alien.getBomb() != null){
+                    sb.append("\tBomb del alien "+cont+": ("+alien.getBomb().getX()+", "+alien.getBomb().getY()+")\n" +
+                            "\t\tdestroyed: "+alien.getBomb().isDestroyed()+"\n");
+                }
+                cont++;
             }
         }
+        logger.info(sb.toString());
+        sb = new StringBuilder();
 
         this.player = new Player();
+        sb.append("Estado del juego después de inicializar player:\n");
+        sb.append("Player: ("+this.player.getX()+", "+this.player.getY()+")\n");
+        logger.info(sb.toString());
+        sb = new StringBuilder();
+
         this.shot = new Shot(this.player.getX(), this.player.getY()); // DEF-6: Se ha cambiado el constructor Shot() por Shot(int x, int y)
+        sb.append("Estado del juego después de inicializar shot:\n");
+        sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
+                "\tvisible: "+this.shot.isVisible()+"\n");
+        logger.info(sb.toString());
+        loggerSingleton.closeHandler();
     }
 
     /**
@@ -297,19 +332,75 @@ public class Board extends JPanel {
      * y se establece el mensaje "<code>Game won!</code>".</dd></dl>
      */
     private void update() {
-
         if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) { // DEF-7: Cambio del signo <= a ==
-
             inGame = false;
             timer.stop();
             message = "Game won!";
         }
+        StringBuilder sb = new StringBuilder();
+        LoggerSingleton loggerSingleton = LoggerSingleton.getLoggerSingleton();
+        loggerSingleton.setHandler("logsUpdate.xml");
+        Logger logger = loggerSingleton.getLogger();
+
+        sb.append("Estado del juego antes de ejecutar update:\n");
+        for (int i = 0; i<aliens.size(); i++){
+            Alien alien = aliens.get(i);
+            sb.append("Alien "+i+": ("+alien.getX()+", "+alien.getY()+")\n");
+            if (alien.getBomb() != null){
+                sb.append("\tBomb del alien "+i+": ("+alien.getBomb().getX()+", "+alien.getBomb().getY()+")\n" +
+                                 "\t\tdestroyed: "+alien.getBomb().isDestroyed()+"\n");
+            }
+        }
+        sb.append("Player: ("+this.player.getX()+", "+this.player.getY()+")\n");
+        sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
+                         "\tvisible: "+this.shot.isVisible()+"\n");
+
+        logger.info(sb.toString());
+
+        sb = new StringBuilder();
 
         // player
         this.player.act();
+        sb.append("Después de completar la llamada a player.act():\n");
+        sb.append("Player: ("+this.player.getX()+", "+this.player.getY()+")\n");
+
+        logger.info(sb.toString());
+        sb = new StringBuilder();
+
+        // shots
         update_shots();
+        sb.append("Después de completar la llamada a update_shots():\n");
+        sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
+                "\tvisible: "+this.shot.isVisible()+"\n");
+
+        logger.info(sb.toString());
+        sb = new StringBuilder();
+
+        // aliens
         update_aliens();
+        sb.append("Después de completar la llamada a update_aliens():\n");
+        for (int i = 0; i<aliens.size(); i++){
+            Alien alien = aliens.get(i);
+            sb.append("Alien "+i+": ("+alien.getX()+", "+alien.getY()+")\n");
+        }
+
+        logger.info(sb.toString());
+        sb = new StringBuilder();
+
+        //bomb
         update_bomb();
+        sb.append("Después de completar la llamada a update_bomb():\n");
+        for (int i = 0; i<aliens.size(); i++){
+            Alien alien = aliens.get(i);
+            sb.append("Alien "+i+": ("+alien.getX()+", "+alien.getY()+")\n");
+            if (alien.getBomb() != null){
+                sb.append("\tBomb del alien "+i+": ("+alien.getBomb().getX()+", "+alien.getBomb().getY()+")\n" +
+                        "\t\tdestroyed: "+alien.getBomb().isDestroyed()+"\n");
+            }
+        }
+
+        logger.info(sb.toString());
+        loggerSingleton.closeHandler();
     }
 
     /**
