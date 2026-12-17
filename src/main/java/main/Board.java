@@ -368,8 +368,6 @@ public class Board extends JPanel {
                 this.shot.setY(y);
 
             }
-        }else{ //DEF-8: Se añade la lógica para inicializar un nuevo disparo cuando shot no es visible
-            this.shot = new Shot(this.player.getX(), this.player.getY());
         }
     }
 
@@ -493,11 +491,12 @@ public class Board extends JPanel {
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
                     this.shot.setDying(true);
+                    this.player.setDying(true); //DEF-10: Añadimos esta sentencia para que finalice la partida
                     bomb.setDestroyed(true);
                 }
             }
             if (!bomb.isDestroyed()) {
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//Cambiamos la división por una suma
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//DEF-10: Cambiamos la división por una suma
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
                     bomb.setDestroyed(true);
                 }

@@ -126,7 +126,7 @@ public class Alien extends Sprite {
 
             setDestroyed(true);
 
-            if (x<= Commons.BOARD_WIDTH && x >= 0) { //Separamos comprobación de x e y
+            if (x<= Commons.BOARD_WIDTH && x >= 0) { //DEF-2 Separamos comprobación de x e y
                 //Añadimos comprobación de que sea mayor o igual que 0
                 this.x += x;
             } else { //Añadimos un if en caso de no estar entre los límites (dentro del else)
@@ -135,7 +135,7 @@ public class Alien extends Sprite {
                 } else this.x = 0; //Si no es mayor a BOARD_WIDTH, entonces solo puede ser menor a 0, asi que se ajusta a 0
             }
 
-            if (y<= Commons.BOARD_HEIGHT && y>= 0){ //Ídem a x, se comprueba que este en los límites
+            if (y<= Commons.BOARD_HEIGHT && y>= 0){ //DEF-2 Ídem a x, se comprueba que este en los límites
                 this.y += y;
             } else { //Añadimos un if si y no esta en los limites
                 if(y > Commons.BOARD_HEIGHT) { //Si es mayor a BOARD_HEIGHT (350)...
