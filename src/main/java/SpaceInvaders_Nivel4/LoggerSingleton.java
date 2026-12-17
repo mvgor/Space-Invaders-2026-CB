@@ -6,20 +6,15 @@ import java.util.logging.Logger;
 
 public class LoggerSingleton {
     private static LoggerSingleton instance = null;
+    private FileHandler fileHandler;
 
     private final Logger logger;
 
     private LoggerSingleton(){
-        try {
-            logger = Logger.getLogger(LoggerSingleton.class.getName());
-            FileHandler fileHandler = new FileHandler("logs.xml");
-            logger.addHandler(fileHandler);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        logger = Logger.getLogger(LoggerSingleton.class.getName());
     }
 
-    public LoggerSingleton getLoggerSingleton(){
+    public static LoggerSingleton getLoggerSingleton(){
         if (instance == null){
             instance = new LoggerSingleton();
         }
@@ -27,6 +22,24 @@ public class LoggerSingleton {
     }
 
     public Logger getLogger() {
-        return logger;
+        return this.logger;
+    }
+
+    public void setHandler(String fichero){
+        FileHandler fileHandler = null;
+        try {
+            fileHandler = new FileHandler(fichero);
+            if(this.fileHandler != null){
+                logger.removeHandler(this.fileHandler);
+            }
+            logger.addHandler(fileHandler);
+            this.fileHandler= fileHandler;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void closeHandler(){
+        this.fileHandler.close();
     }
 }
