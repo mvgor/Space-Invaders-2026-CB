@@ -576,7 +576,7 @@ public class Board extends JPanel {
             if (this.player.isVisible() && !bomb.isDestroyed()) {
                 if (bombX >= (playerX)
                         && bombX <= (playerX + Commons.PLAYER_WIDTH)
-                        && bombY >= (playerY)
+                        && bombY >= (playerY) //TODO: tener en cuenta BOMB_HEIGHT
                         && bombY <= (playerY + Commons.PLAYER_HEIGHT)) {
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
