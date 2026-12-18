@@ -134,7 +134,7 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {
 
-            dx = 0; // DEF-4 Se ha cambiado el 2 por un 0
+            dx = 0; // DEF-5: Se ha cambiado el 2 por un 0
         }
 
         if (key == KeyEvent.VK_RIGHT) {
