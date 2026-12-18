@@ -1,32 +1,34 @@
 package main.SpaceInvaders_Nivel4;
+import main.Board;
+import org.junit.Test;
+
+import javax.swing.*;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.logging.Level;
 import java.util.logging.*;
 
 public class PruebasIntegracion {
 
-    private static final Logger logger = Logger.getLogger(PruebasIntegracion.class.getName());
+    @Test
+    public void mmPaths_update() throws Exception {
+        Board board = new Board();
 
-    public void mmPaths_update(){
-        FileHandler fileHandler = null;
-        try {
+        // detener el timer que arrancó el constructor
+        Field f = Board.class.getDeclaredField("timer");
+        f.setAccessible(true);
+        Timer timer = (Timer) f.get(board);
+        timer.stop();
 
-            logger.setLevel(Level.ALL);
-
-            logger.addHandler(fileHandler);
-
-            logger.
-
-            //Llamar update()
-
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        Method metodo = Board.class.getDeclaredMethod("update");
+        metodo.setAccessible(true);
+        metodo.invoke(board);
     }
 
-    public void mmPaths_gameInit(){
-
-
+    @Test
+    public void mmPaths_gameInit() throws Exception{
+        Board board = new Board();
     }
 }
