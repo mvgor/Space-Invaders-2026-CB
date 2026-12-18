@@ -82,14 +82,14 @@ public class Player extends Sprite {
 
         x += dx;
 
-        if (x <= Commons.BORDER_LEFT) { // DEF-3 Se ha cambiado el 2 por Commons.BORDER_LEFT
+        if (x <= Commons.BORDER_LEFT) { // DEF-4: Se ha cambiado el 2 por Commons.BORDER_LEFT
 
-            x = Commons.BORDER_LEFT; // DEF-3 Se ha cambiado el 2 por Commons.BORDER_LEFT
+            x = Commons.BORDER_LEFT; // DEF-4: Se ha cambiado el 2 por Commons.BORDER_LEFT
         }
 
-        if (x >= Commons.BOARD_WIDTH - Commons.BORDER_RIGHT - width) { // DEF-3 Se ha cambiado los * por - y el 2 por Commons.BORDER_RIGHT
+        if (x >= Commons.BOARD_WIDTH - Commons.BORDER_RIGHT - width) { // DEF-4: Se ha cambiado los * por - y el 2 por Commons.BORDER_RIGHT
 
-            x = Commons.BOARD_WIDTH - Commons.BORDER_RIGHT - width; // DEF-3 Se ha cambiado el * por - y el 2 por Commons.BORDER_RIGHT
+            x = Commons.BOARD_WIDTH - Commons.BORDER_RIGHT - width; // DEF-4: Se ha cambiado el * por - y el 2 por Commons.BORDER_RIGHT
         }
     }
 

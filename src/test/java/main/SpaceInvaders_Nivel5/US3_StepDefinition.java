@@ -7,10 +7,6 @@ import space_invaders.sprites.Alien;
 import space_invaders.sprites.Player;
 import main.Board;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-import java.awt.*;
 import java.lang.reflect.Method;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -560,9 +560,9 @@ public class Board extends JPanel {
     private void update_bomb(){
         var generator = new Random();
         for (Alien alien : this.aliens) {
-            int rand = generator.nextInt(15);
+            //int rand = generator.nextInt(15);
             //int rand = -1;
-            //int rand = Commons.CHANCE;
+            int rand = Commons.CHANCE;
             Alien.Bomb bomb = alien.getBomb();
             if (rand == Commons.CHANCE && alien.isVisible() && bomb.isDestroyed()) {
                 bomb.setDestroyed(false);

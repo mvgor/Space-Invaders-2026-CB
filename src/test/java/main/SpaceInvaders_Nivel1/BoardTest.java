@@ -642,6 +642,41 @@ public class BoardTest {
             System.out.println(e.getMessage());
         }
     }
+
+    // Test id: UpdateBombCN5
+    @Test
+    public void decisionTableTesting_updateBomb5() {
+        Board board = new Board();
+        Method metodo = null;
+        Field fieldAliens = null;
+        Field fieldPlayer = null;
+        List<Alien> listaAliens = null;
+        Alien alien = null;
+        Alien.Bomb bomb = null;
+        Player player = null;
+        try {
+            metodo = Board.class.getDeclaredMethod("update_bomb");
+            metodo.setAccessible(true);
+            fieldAliens = Board.class.getDeclaredField("aliens");
+            fieldAliens.setAccessible(true);
+            listaAliens = (List<Alien>) fieldAliens.get(board);
+            fieldPlayer = Board.class.getDeclaredField("player");
+            fieldPlayer.setAccessible(true);
+            alien = listaAliens.get(0);
+            player = board.getPlayer();
+            bomb = alien.getBomb();
+            bomb.setX(player.getX());
+            bomb.setY(player.getY() - Commons.BOMB_HEIGHT); //Con colision con player
+            bomb.setDestroyed(false);
+
+            metodo.invoke(board);
+
+            assertTrue(player.isDying(), "Player should die after collision with bomb");
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
 
 
