@@ -20,10 +20,10 @@ Feature: Disparo a los alienigenas
 
     Scenario: Juego sin disparo inicializado
       Given un board sin disparo inicializado
-      When pulso la tecla "VK_SPACE"
-      Then se inicializa un disparo con coordenadas (H_SPACE + X del player, Y del player - V_SPACE)
+      When pulso la tecla VK_SPACE
+      Then se inicializa un disparo con coordenadas x = "H_SPACE" + X del player, y = Y del player - "V_SPACE"
 
     Scenario: Juego con disparo inicializado
-      Given un board con disparo inicializado
-      When pulso la tecla "VK_SPACE"
-      Then no se crea el disparo
+      Given un board con disparo inicializado en x = 50, y = 80
+      When pulso la tecla VK_SPACE
+      Then no se crea el disparo con coordenadas x = "H_SPACE" + X del player, y = Y del player - "V_SPACE"
