@@ -172,7 +172,7 @@ public class Board extends JPanel {
         logger.info(sb.toString());
         sb = new StringBuilder();
 
-        this.shot = new Shot(this.player.getX(), this.player.getY()); // DEF-6: Se ha cambiado el constructor Shot() por Shot(int x, int y)
+        this.shot = new Shot();
         sb.append("Estado del juego después de inicializar shot:\n");
         sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
                 "\tvisible: "+this.shot.isVisible()+"\n");
