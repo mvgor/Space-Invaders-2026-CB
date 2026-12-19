@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class US3_StepDefinition {
+public class US3_EliminarJugador_StepDefinition {
     private Board board;
     private Player player;
     private Alien.Bomb bomb;
@@ -27,11 +27,9 @@ public class US3_StepDefinition {
 
     @And("una bomba activa en coordenadas que colisionan con el área del jugador")
     public void una_bomba_activa_en_coordenadas_que_colisionan_con_el_area_del_jugador() {
-        // Obtenemos la bomba del primer alien (o creamos una según cómo lo exponga tu Board)
         Alien alien = board.getAliens().get(0);
         bomb = alien.getBomb();
         bomb.setDestroyed(false);
-        // La posicionamos exactamente en la posición actual del jugador para forzar la colisión
         bomb.setX(player.getX());
         bomb.setY(player.getY());
     }

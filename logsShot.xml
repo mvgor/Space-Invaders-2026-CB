@@ -2,10 +2,10 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-19T10:08:15.853084800Z</date>
-  <millis>1797674895853</millis>
-  <nanos>84800</nanos>
-  <sequence>0</sequence>
+  <date>2026-12-19T10:44:05.517474700Z</date>
+  <millis>1797677045517</millis>
+  <nanos>474700</nanos>
+  <sequence>4</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>space_invaders.sprites.Shot</class>
@@ -20,10 +20,10 @@ y: 0
 </message>
 </record>
 <record>
-  <date>2026-12-19T10:08:15.925528500Z</date>
-  <millis>1797674895925</millis>
-  <nanos>528500</nanos>
-  <sequence>1</sequence>
+  <date>2026-12-19T10:44:05.521794800Z</date>
+  <millis>1797677045521</millis>
+  <nanos>794800</nanos>
+  <sequence>5</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>space_invaders.sprites.Shot</class>
