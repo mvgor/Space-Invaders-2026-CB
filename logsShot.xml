@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2026-12-19T09:51:30.168564Z</date>
+  <millis>1797673890168</millis>
+  <nanos>564000</nanos>
+  <sequence>0</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>space_invaders.sprites.Shot</class>
+  <method>&lt;init&gt;</method>
+  <thread>1</thread>
+  <message>Valores pasados por parámetro:
+x: 179
+y: 280
+Estado del shot antes de ejecutar initShot:
+x: 0
+y: 0
+</message>
+</record>
+<record>
+  <date>2026-12-19T09:51:30.240737500Z</date>
+  <millis>1797673890240</millis>
+  <nanos>737500</nanos>
+  <sequence>1</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>space_invaders.sprites.Shot</class>
+  <method>&lt;init&gt;</method>
+  <thread>1</thread>
+  <message>Estado del shot después de ejecutar initShot:
+x: 185
+y: 279
+</message>
+</record>
+</log>

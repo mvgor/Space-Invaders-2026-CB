@@ -1,6 +1,7 @@
 package main.SpaceInvaders_Nivel4;
 import main.Board;
 import org.junit.Test;
+import space_invaders.sprites.Shot;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -30,5 +31,10 @@ public class PruebasIntegracion {
     @Test
     public void mmPaths_gameInit() throws Exception{
         Board board = new Board();
+    }
+
+    @Test
+    public void mmPaths_shot() {
+        Shot shot = new Shot(179, 280);
     }
 }

@@ -1,6 +1,9 @@
 package space_invaders.sprites;
 
+import SpaceInvaders_Nivel4.LoggerSingleton;
+
 import javax.swing.ImageIcon;
+import java.util.logging.Logger;
 
 /**
  * {@summary Clase que representa un disparo en el juego Space Invaders.}
@@ -26,8 +29,39 @@ public class Shot extends Sprite {
      * @param y coordenada Y de la posición del nuevo disparo
      */
     public Shot(int x, int y) {
+        StringBuilder sb = new StringBuilder();
+        LoggerSingleton loggerSingleton = LoggerSingleton.getLoggerSingleton();
+        loggerSingleton.setHandler("logsShot.xml");
+        Logger logger = loggerSingleton.getLogger();
+
+        sb.append("Valores pasados por parámetro:\n");
+        sb.append("x: ");
+        sb.append(x);
+        sb.append("\n");
+        sb.append("y: ");
+        sb.append(y);
+        sb.append("\n");
+        sb.append("Estado del shot antes de ejecutar initShot:\n");
+        sb.append("x: ");
+        sb.append(this.x);
+        sb.append("\n");
+        sb.append("y: ");
+        sb.append(this.y);
+        sb.append("\n");
+        logger.info(sb.toString());
+        sb = new StringBuilder();
 
         initShot(x, y);
+
+        sb.append("Estado del shot después de ejecutar initShot:\n");
+        sb.append("x: ");
+        sb.append(this.x);
+        sb.append("\n");
+        sb.append("y: ");
+        sb.append(this.y);
+        sb.append("\n");
+        logger.info(sb.toString());
+        loggerSingleton.closeHandler();
     }
 
     /**

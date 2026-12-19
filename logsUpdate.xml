@@ -2,15 +2,15 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-18T09:45:17.605428600Z</date>
-  <millis>1797587117605</millis>
-  <nanos>428600</nanos>
-  <sequence>53</sequence>
+  <date>2026-12-19T09:28:52.002207300Z</date>
+  <millis>1797672532002</millis>
+  <nanos>207300</nanos>
+  <sequence>38</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>29</thread>
+  <thread>50</thread>
   <message>Estado del juego antes de ejecutar update:
 Alien 0: (147, 5)
 	Bomb del alien 0: (149, 8)
@@ -85,49 +85,49 @@ Alien 23: (237, 59)
 	Bomb del alien 23: (239, 62)
 		destroyed: false
 Player: (179, 280)
-Shot: (50, 68)
+Shot: (185, 267)
 	visible: true
 </message>
 </record>
 <record>
-  <date>2026-12-18T09:45:17.605428600Z</date>
-  <millis>1797587117605</millis>
-  <nanos>428600</nanos>
-  <sequence>54</sequence>
+  <date>2026-12-19T09:28:52.002207300Z</date>
+  <millis>1797672532002</millis>
+  <nanos>207300</nanos>
+  <sequence>39</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>29</thread>
+  <thread>50</thread>
   <message>Después de completar la llamada a player.act():
 Player: (179, 280)
 </message>
 </record>
 <record>
-  <date>2026-12-18T09:45:17.605428600Z</date>
-  <millis>1797587117605</millis>
-  <nanos>428600</nanos>
-  <sequence>55</sequence>
+  <date>2026-12-19T09:28:52.002207300Z</date>
+  <millis>1797672532002</millis>
+  <nanos>207300</nanos>
+  <sequence>40</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>29</thread>
+  <thread>50</thread>
   <message>Después de completar la llamada a update_shots():
-Shot: (50, 64)
+Shot: (185, 263)
 	visible: true
 </message>
 </record>
 <record>
-  <date>2026-12-18T09:45:17.607442300Z</date>
-  <millis>1797587117607</millis>
-  <nanos>442300</nanos>
-  <sequence>56</sequence>
+  <date>2026-12-19T09:28:52.002207300Z</date>
+  <millis>1797672532002</millis>
+  <nanos>207300</nanos>
+  <sequence>41</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>29</thread>
+  <thread>50</thread>
   <message>Después de completar la llamada a update_aliens():
 Alien 0: (146, 5)
 Alien 1: (164, 5)
@@ -156,15 +156,15 @@ Alien 23: (236, 59)
 </message>
 </record>
 <record>
-  <date>2026-12-18T09:45:17.607442300Z</date>
-  <millis>1797587117607</millis>
-  <nanos>442300</nanos>
-  <sequence>57</sequence>
+  <date>2026-12-19T09:28:52.002207300Z</date>
+  <millis>1797672532002</millis>
+  <nanos>207300</nanos>
+  <sequence>42</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>29</thread>
+  <thread>50</thread>
   <message>Después de completar la llamada a update_bomb():
 Alien 0: (146, 5)
 	Bomb del alien 0: (149, 9)

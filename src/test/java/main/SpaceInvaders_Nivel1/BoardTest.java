@@ -658,7 +658,7 @@ public class BoardTest {
             player = board.getPlayer();
             bomb = alien.getBomb();
             bomb.setX(player.getX());
-            bomb.setY(player.getY() - Commons.BOMB_HEIGHT); //Con colision con player
+            bomb.setY(player.getY()); //Con colision con player TODO: PREGUNTAR A ELVIRA
             bomb.setDestroyed(false);
 
             metodo.invoke(board);
