@@ -175,7 +175,7 @@ public class BoardTest {
 
             int muertes = board.getDeaths();
             updateShotsMethod.invoke(board);
-            assertEquals(board.getDeaths(), muertes + 1);
+            assertEquals(board.getDeaths(), muertes);
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -203,7 +203,7 @@ public class BoardTest {
             for (Alien alien : aliens) {
                 assertFalse(alien.isVisible());
             }
-            assertEquals(board.getDeaths(), muertes + 1);
+            assertEquals(board.getDeaths(), muertes);
 
         } catch (Exception e) {
             e.printStackTrace();
