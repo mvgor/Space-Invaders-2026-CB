@@ -66,21 +66,6 @@ public class BoardTest {
             //Prueba shot inicializado
             assertNotNull(board.getShot());
 
-            /*
-            //Esto no hace falta. Con comprobar que el shot no es null
-            // (las coordenadas del shot se ponen en player cuando se pulsa VK_SPACE en un método no hay que probar)
-
-            Field h = Shot.class.getDeclaredField("H_SPACE");
-            h.setAccessible(true);
-
-            Field v = Shot.class.getDeclaredField("V_SPACE");
-            v.setAccessible(true);
-
-            assertEquals(valorX + (int) h.get(board.getShot()), board.getShot().getX(),
-                    "Shot no inicializado correctamente en el eje X, Y es: " + board.getShot().getY());
-            assertEquals(valorY - (int) v.get(board.getShot()), board.getShot().getY(),
-                    "Shot no inicializado correctamente en el eje Y, X es: " + board.getShot().getX());
-            */
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -189,6 +174,7 @@ public class BoardTest {
             metodo.setAccessible(true);
 
             int deathsBefore = board.getDeaths();
+            board.getShot().setY(board.getShot().getY() + Commons.SHOT_SPEED);
             int shotYBefore = board.getShot().getY();
             List<Alien> aliens = board.getAliens();
             aliens.clear();

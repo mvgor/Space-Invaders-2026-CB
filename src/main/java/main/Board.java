@@ -453,7 +453,7 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {
-                this.shot.die(); //DEF-8: Se ha cambiado deaths++ (muerte de aliens) a shot.die() (muerte de shot)
+                this.shot.die(); //DEF-9 y DEF-10: Se ha cambiado deaths++ (muerte de aliens) a shot.die() (muerte de shot)
             } else {
                 this.shot.setY(y);
 
@@ -498,7 +498,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) { // DEF-9: Cambio del signo != a <=
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // DEF-11: Cambio del signo != a <=
 
                 direction = 1;
 
@@ -522,7 +522,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // DEF-9: Cambio del signo * a -
+                if (y >= Commons.GROUND - Commons.ALIEN_HEIGHT) { // DEF-12: Cambio del signo * a - y de > a >=
                     inGame = false;
                     message = "Invasion!";
                 }
@@ -581,12 +581,12 @@ public class Board extends JPanel {
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
                     this.shot.setDying(true);
-                    this.player.setDying(true); //DEF-10: Añadimos esta sentencia para que finalice la partida
+                    this.player.setDying(true); //DEF-14: Añadimos esta sentencia para que finalice la partida
                     bomb.setDestroyed(true);
                 }
             }
             if (!bomb.isDestroyed()) {
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//DEF-10: Cambiamos la división por una suma
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);//DEF-13: Cambiamos la división por una suma
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
                     bomb.setDestroyed(true);
                 }
