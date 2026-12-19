@@ -2,9 +2,9 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-19T10:08:15.853084800Z</date>
-  <millis>1797674895853</millis>
-  <nanos>84800</nanos>
+  <date>2026-12-19T11:03:12.670734400Z</date>
+  <millis>1797678192670</millis>
+  <nanos>734400</nanos>
   <sequence>0</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
@@ -12,17 +12,17 @@
   <method>&lt;init&gt;</method>
   <thread>1</thread>
   <message>Valores pasados por parámetro:
-x: 179
-y: 280
+x: 150
+y: 20
 Estado del shot antes de ejecutar initShot:
 x: 0
 y: 0
 </message>
 </record>
 <record>
-  <date>2026-12-19T10:08:15.925528500Z</date>
-  <millis>1797674895925</millis>
-  <nanos>528500</nanos>
+  <date>2026-12-19T11:03:12.829570600Z</date>
+  <millis>1797678192829</millis>
+  <nanos>570600</nanos>
   <sequence>1</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
@@ -30,8 +30,8 @@ y: 0
   <method>&lt;init&gt;</method>
   <thread>1</thread>
   <message>Estado del shot después de ejecutar initShot:
-x: 185
-y: 279
+x: 156
+y: 19
 </message>
 </record>
 </log>

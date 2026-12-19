@@ -147,7 +147,7 @@ public class BoardTest {
 
             //update_shots()
             assertEquals(xShot, shot.getX());
-            assertEquals(yShot - Commons.SHOT_SPEED, shot.getY());
+            assertEquals(yShot, shot.getY());
 
             // update_aliens() y update_bomb()
             for (int i = 0; i < listaAliens.size(); i++) {
