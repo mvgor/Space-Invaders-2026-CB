@@ -2,10 +2,10 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-19T09:28:51.909120700Z</date>
-  <millis>1797672531909</millis>
-  <nanos>120700</nanos>
-  <sequence>4</sequence>
+  <date>2026-12-19T10:08:23.634534Z</date>
+  <millis>1797674903634</millis>
+  <nanos>534000</nanos>
+  <sequence>0</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
@@ -18,10 +18,10 @@ Shot: null
 </message>
 </record>
 <record>
-  <date>2026-12-19T09:28:51.909120700Z</date>
-  <millis>1797672531909</millis>
-  <nanos>120700</nanos>
-  <sequence>5</sequence>
+  <date>2026-12-19T10:08:23.674103100Z</date>
+  <millis>1797674903674</millis>
+  <nanos>103100</nanos>
+  <sequence>1</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
@@ -103,10 +103,10 @@ Alien 23: (240, 59)
 </message>
 </record>
 <record>
-  <date>2026-12-19T09:28:51.912104500Z</date>
-  <millis>1797672531912</millis>
-  <nanos>104500</nanos>
-  <sequence>6</sequence>
+  <date>2026-12-19T10:08:23.692139900Z</date>
+  <millis>1797674903692</millis>
+  <nanos>139900</nanos>
+  <sequence>2</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
@@ -117,10 +117,10 @@ Player: (179, 280)
 </message>
 </record>
 <record>
-  <date>2026-12-19T09:28:51.912104500Z</date>
-  <millis>1797672531912</millis>
-  <nanos>104500</nanos>
-  <sequence>7</sequence>
+  <date>2026-12-19T10:08:23.692139900Z</date>
+  <millis>1797674903692</millis>
+  <nanos>139900</nanos>
+  <sequence>3</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>

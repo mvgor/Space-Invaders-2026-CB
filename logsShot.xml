@@ -2,9 +2,9 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-19T09:51:30.168564Z</date>
-  <millis>1797673890168</millis>
-  <nanos>564000</nanos>
+  <date>2026-12-19T10:08:15.853084800Z</date>
+  <millis>1797674895853</millis>
+  <nanos>84800</nanos>
   <sequence>0</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
@@ -20,9 +20,9 @@ y: 0
 </message>
 </record>
 <record>
-  <date>2026-12-19T09:51:30.240737500Z</date>
-  <millis>1797673890240</millis>
-  <nanos>737500</nanos>
+  <date>2026-12-19T10:08:15.925528500Z</date>
+  <millis>1797674895925</millis>
+  <nanos>528500</nanos>
   <sequence>1</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
