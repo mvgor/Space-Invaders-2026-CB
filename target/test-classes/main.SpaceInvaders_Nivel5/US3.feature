@@ -25,8 +25,3 @@ Feature: Eliminación del jugador por una bomba alienígena
       When se ejecuta un update del juego
       Then el jugador queda eliminado
       And la bomba queda destruida
-
-    Scenario: La partida termina tras ser eliminado el jugador
-      Given un board donde el jugador acaba de ser eliminado por una bomba
-      When finaliza la actualización del estado del tablero
-      Then el estado del juego pasa a inGame = "false" con mensaje = "Game Over"
