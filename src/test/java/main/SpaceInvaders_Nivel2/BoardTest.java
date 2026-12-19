@@ -203,7 +203,7 @@ public class BoardTest {
             for (Alien alien : aliens) {
                 assertFalse(alien.isVisible());
             }
-            assertEquals(board.getDeaths(), muertes);
+            assertEquals(board.getDeaths(),muertes);
 
         } catch (Exception e) {
             e.printStackTrace();
