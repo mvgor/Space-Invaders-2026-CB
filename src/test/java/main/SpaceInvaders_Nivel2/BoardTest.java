@@ -338,7 +338,8 @@ public class BoardTest {
             List<Alien> aliens = (List<Alien>) aliensField.get(board);
             aliens.clear();
 
-            int xIzquierda = Commons.BORDER_LEFT + 50;
+            //int xIzquierda = Commons.BORDER_LEFT + 50;
+            int xIzquierda = Commons.BORDER_LEFT;
             Alien alien1 = new Alien(xIzquierda, 50);
             campoVisible.set(alien1, false);
             aliens.add(alien1);
@@ -376,6 +377,12 @@ public class BoardTest {
             Alien alien = new Alien(xDerecha, 100);
             campoVisible.set(alien, false);
             aliens.add(alien);
+
+            //Añadido un segundo alien para pasar por el segundo bucle
+            int xIzquierda = Commons.BORDER_LEFT;
+            Alien alien2 = new Alien(xIzquierda, 100);
+            campoVisible.set(alien2, false);
+            aliens.add(alien2);
 
             Field directionField = Board.class.getDeclaredField("direction");
             directionField.setAccessible(true);
