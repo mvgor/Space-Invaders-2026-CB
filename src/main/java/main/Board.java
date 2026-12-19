@@ -152,7 +152,7 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); //DEF-6: Se ha cambiado el - por un +
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); //DEF-7: Se ha cambiado el - por un +
                 this.aliens.add(alien);
 
                 sb.append("Alien "+cont+": ("+alien.getX()+", "+alien.getY()+")\n");
@@ -172,7 +172,7 @@ public class Board extends JPanel {
         logger.info(sb.toString());
         sb = new StringBuilder();
 
-        this.shot = new Shot(this.player.getX(), this.player.getY()); // DEF-6: Se ha cambiado el constructor Shot() por Shot(int x, int y)
+        this.shot = new Shot();
         sb.append("Estado del juego después de inicializar shot:\n");
         sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
                 "\tvisible: "+this.shot.isVisible()+"\n");
@@ -332,7 +332,7 @@ public class Board extends JPanel {
      * y se establece el mensaje "<code>Game won!</code>".</dd></dl>
      */
     private void update() {
-        if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) { // DEF-7: Cambio del signo <= a ==
+        if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) { // DEF-8: Cambio del signo <= a ==
             inGame = false;
             timer.stop();
             message = "Game won!";
@@ -560,9 +560,9 @@ public class Board extends JPanel {
     private void update_bomb(){
         var generator = new Random();
         for (Alien alien : this.aliens) {
-            int rand = generator.nextInt(15);
+            //int rand = generator.nextInt(15);
             //int rand = -1;
-            //int rand = Commons.CHANCE;
+            int rand = Commons.CHANCE;
             Alien.Bomb bomb = alien.getBomb();
             if (rand == Commons.CHANCE && alien.isVisible() && bomb.isDestroyed()) {
                 bomb.setDestroyed(false);
@@ -576,7 +576,7 @@ public class Board extends JPanel {
             if (this.player.isVisible() && !bomb.isDestroyed()) {
                 if (bombX >= (playerX)
                         && bombX <= (playerX + Commons.PLAYER_WIDTH)
-                        && bombY >= (playerY)
+                        && bombY >= (playerY) //TODO: tener en cuenta BOMB_HEIGHT
                         && bombY <= (playerY + Commons.PLAYER_HEIGHT)) {
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());

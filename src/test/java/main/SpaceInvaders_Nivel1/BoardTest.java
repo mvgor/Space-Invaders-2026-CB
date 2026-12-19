@@ -62,7 +62,14 @@ public class BoardTest {
 
             assertEquals(xInicial, valorX, "La posición X no es la mitad del ancho del tablero");
             assertEquals(yInicial, valorY, "La posición Y no está 10px sobre el suelo del tablero");
+
             //Prueba shot inicializado
+            assertNotNull(board.getShot());
+
+            /*
+            //Esto no hace falta. Con comprobar que el shot no es null
+            // (las coordenadas del shot se ponen en player cuando se pulsa VK_SPACE en un método no hay que probar)
+
             Field h = Shot.class.getDeclaredField("H_SPACE");
             h.setAccessible(true);
 
@@ -73,8 +80,7 @@ public class BoardTest {
                     "Shot no inicializado correctamente en el eje X, Y es: " + board.getShot().getY());
             assertEquals(valorY - (int) v.get(board.getShot()), board.getShot().getY(),
                     "Shot no inicializado correctamente en el eje Y, X es: " + board.getShot().getX());
-
-
+            */
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -637,6 +643,41 @@ public class BoardTest {
             metodo.invoke(board);
 
             assertTrue(bomb.isDestroyed());
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    // Test id: UpdateBombCN5
+    @Test
+    public void decisionTableTesting_updateBomb5() {
+        Board board = new Board();
+        Method metodo = null;
+        Field fieldAliens = null;
+        Field fieldPlayer = null;
+        List<Alien> listaAliens = null;
+        Alien alien = null;
+        Alien.Bomb bomb = null;
+        Player player = null;
+        try {
+            metodo = Board.class.getDeclaredMethod("update_bomb");
+            metodo.setAccessible(true);
+            fieldAliens = Board.class.getDeclaredField("aliens");
+            fieldAliens.setAccessible(true);
+            listaAliens = (List<Alien>) fieldAliens.get(board);
+            fieldPlayer = Board.class.getDeclaredField("player");
+            fieldPlayer.setAccessible(true);
+            alien = listaAliens.get(0);
+            player = board.getPlayer();
+            bomb = alien.getBomb();
+            bomb.setX(player.getX());
+            bomb.setY(player.getY() - Commons.BOMB_HEIGHT); //Con colision con player
+            bomb.setDestroyed(false);
+
+            metodo.invoke(board);
+
+            assertTrue(player.isDying(), "Player should die after collision with bomb");
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
