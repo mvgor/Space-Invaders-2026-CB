@@ -343,14 +343,7 @@ public class Board extends JPanel {
         Logger logger = loggerSingleton.getLogger();
 
         sb.append("Estado del juego antes de ejecutar update:\n");
-        for (int i = 0; i<aliens.size(); i++){
-            Alien alien = aliens.get(i);
-            sb.append("Alien "+i+": ("+alien.getX()+", "+alien.getY()+")\n");
-            if (alien.getBomb() != null){
-                sb.append("\tBomb del alien "+i+": ("+alien.getBomb().getX()+", "+alien.getBomb().getY()+")\n" +
-                                 "\t\tdestroyed: "+alien.getBomb().isDestroyed()+"\n");
-            }
-        }
+        logsAliens(sb);
         sb.append("Player: ("+this.player.getX()+", "+this.player.getY()+")\n");
         sb.append("Shot: ("+this.shot.getX()+", "+this.shot.getY()+")\n" +
                          "\tvisible: "+this.shot.isVisible()+"\n");
@@ -390,6 +383,13 @@ public class Board extends JPanel {
         //bomb
         update_bomb();
         sb.append("Después de completar la llamada a update_bomb():\n");
+        logsAliens(sb);
+
+        logger.info(sb.toString());
+        loggerSingleton.closeHandler();
+    }
+
+    private void logsAliens(StringBuilder sb) {
         for (int i = 0; i<aliens.size(); i++){
             Alien alien = aliens.get(i);
             sb.append("Alien "+i+": ("+alien.getX()+", "+alien.getY()+")\n");
@@ -398,9 +398,6 @@ public class Board extends JPanel {
                         "\t\tdestroyed: "+alien.getBomb().isDestroyed()+"\n");
             }
         }
-
-        logger.info(sb.toString());
-        loggerSingleton.closeHandler();
     }
 
     /**

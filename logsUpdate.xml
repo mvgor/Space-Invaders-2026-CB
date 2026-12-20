@@ -2,90 +2,74 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-19T11:03:29.133437400Z</date>
-  <millis>1797678209133</millis>
-  <nanos>437400</nanos>
-  <sequence>9</sequence>
+  <date>2026-12-20T19:22:36.854304400Z</date>
+  <millis>1797794556854</millis>
+  <nanos>304400</nanos>
+  <sequence>19</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
   <class>main.Board</class>
   <method>update</method>
-  <thread>43</thread>
+  <thread>42</thread>
   <message>Estado del juego antes de ejecutar update:
-Alien 0: (149, 5)
-	Bomb del alien 0: (150, 5)
-		destroyed: true
-Alien 1: (167, 5)
-	Bomb del alien 1: (168, 5)
-		destroyed: true
-Alien 2: (185, 5)
-	Bomb del alien 2: (186, 5)
-		destroyed: true
-Alien 3: (203, 5)
-	Bomb del alien 3: (204, 5)
-		destroyed: true
-Alien 4: (221, 5)
-	Bomb del alien 4: (222, 5)
-		destroyed: true
-Alien 5: (239, 5)
-	Bomb del alien 5: (240, 5)
-		destroyed: true
-Alien 6: (149, 23)
-	Bomb del alien 6: (150, 23)
-		destroyed: true
-Alien 7: (167, 23)
-	Bomb del alien 7: (168, 23)
-		destroyed: true
-Alien 8: (185, 23)
-	Bomb del alien 8: (186, 23)
-		destroyed: true
-Alien 9: (203, 23)
-	Bomb del alien 9: (204, 23)
-		destroyed: true
-Alien 10: (221, 23)
-	Bomb del alien 10: (222, 23)
-		destroyed: true
-Alien 11: (239, 23)
-	Bomb del alien 11: (240, 23)
-		destroyed: true
-Alien 12: (149, 41)
-	Bomb del alien 12: (150, 41)
-		destroyed: true
-Alien 13: (167, 41)
-	Bomb del alien 13: (168, 41)
-		destroyed: true
-Alien 14: (185, 41)
-	Bomb del alien 14: (185, 42)
-		destroyed: false
-Alien 15: (203, 41)
-	Bomb del alien 15: (204, 41)
-		destroyed: true
-Alien 16: (221, 41)
-	Bomb del alien 16: (222, 41)
-		destroyed: true
-Alien 17: (239, 41)
-	Bomb del alien 17: (240, 41)
-		destroyed: true
-Alien 18: (149, 59)
-	Bomb del alien 18: (150, 59)
-		destroyed: true
-Alien 19: (167, 59)
-	Bomb del alien 19: (168, 59)
-		destroyed: true
-Alien 20: (185, 59)
-	Bomb del alien 20: (186, 59)
-		destroyed: true
-Alien 21: (203, 59)
-	Bomb del alien 21: (204, 59)
-		destroyed: true
-Alien 22: (221, 59)
-	Bomb del alien 22: (222, 59)
-		destroyed: true
-Alien 23: (239, 59)
-	Bomb del alien 23: (240, 59)
-		destroyed: true
 Player: (179, 280)
 Shot: (0, 0)
 	visible: false
 </message>
 </record>
+<record>
+  <date>2026-12-20T19:22:36.854304400Z</date>
+  <millis>1797794556854</millis>
+  <nanos>304400</nanos>
+  <sequence>20</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>update</method>
+  <thread>42</thread>
+  <message>Después de completar la llamada a player.act():
+Player: (179, 280)
+</message>
+</record>
+<record>
+  <date>2026-12-20T19:22:36.855300800Z</date>
+  <millis>1797794556855</millis>
+  <nanos>300800</nanos>
+  <sequence>21</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>update</method>
+  <thread>42</thread>
+  <message>Después de completar la llamada a update_shots():
+Shot: (0, 0)
+	visible: false
+</message>
+</record>
+<record>
+  <date>2026-12-20T19:22:36.855300800Z</date>
+  <millis>1797794556855</millis>
+  <nanos>300800</nanos>
+  <sequence>22</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>update</method>
+  <thread>42</thread>
+  <message>Después de completar la llamada a update_aliens():
+</message>
+</record>
+<record>
+  <date>2026-12-20T19:22:36.855300800Z</date>
+  <millis>1797794556855</millis>
+  <nanos>300800</nanos>
+  <sequence>23</sequence>
+  <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
+  <level>INFO</level>
+  <class>main.Board</class>
+  <method>update</method>
+  <thread>42</thread>
+  <message>Después de completar la llamada a update_bomb():
+</message>
+</record>
+</log>
