@@ -2,13 +2,13 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-21T11:19:17.036464700Z</date>
-  <millis>1797851957036</millis>
-  <nanos>464700</nanos>
-  <sequence>0</sequence>
+  <date>2026-12-21T11:55:53.030061600Z</date>
+  <millis>1797854153030</millis>
+  <nanos>61600</nanos>
+  <sequence>11</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>main.Board</class>
+  <class>SpaceInvaders_Nivel3.main.Board</class>
   <method>gameInit</method>
   <thread>1</thread>
   <message>Estado del juego antes de ejecutar gameInit():
@@ -18,13 +18,13 @@ Shot: null
 </message>
 </record>
 <record>
-  <date>2026-12-21T11:19:17.058633Z</date>
-  <millis>1797851957058</millis>
-  <nanos>633000</nanos>
-  <sequence>1</sequence>
+  <date>2026-12-21T11:55:53.031070300Z</date>
+  <millis>1797854153031</millis>
+  <nanos>70300</nanos>
+  <sequence>12</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>main.Board</class>
+  <class>SpaceInvaders_Nivel3.main.Board</class>
   <method>gameInit</method>
   <thread>1</thread>
   <message>Estado del juego después de inicializar aliens:
@@ -103,13 +103,13 @@ Alien 23: (240, 59)
 </message>
 </record>
 <record>
-  <date>2026-12-21T11:19:17.078697Z</date>
-  <millis>1797851957078</millis>
-  <nanos>697000</nanos>
-  <sequence>2</sequence>
+  <date>2026-12-21T11:55:53.032067400Z</date>
+  <millis>1797854153032</millis>
+  <nanos>67400</nanos>
+  <sequence>13</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>main.Board</class>
+  <class>SpaceInvaders_Nivel3.main.Board</class>
   <method>gameInit</method>
   <thread>1</thread>
   <message>Estado del juego después de inicializar player:
@@ -117,13 +117,13 @@ Player: (179, 280)
 </message>
 </record>
 <record>
-  <date>2026-12-21T11:19:17.080200400Z</date>
-  <millis>1797851957080</millis>
-  <nanos>200400</nanos>
-  <sequence>3</sequence>
+  <date>2026-12-21T11:55:53.032067400Z</date>
+  <millis>1797854153032</millis>
+  <nanos>67400</nanos>
+  <sequence>14</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>main.Board</class>
+  <class>SpaceInvaders_Nivel3.main.Board</class>
   <method>gameInit</method>
   <thread>1</thread>
   <message>Estado del juego después de inicializar shot:

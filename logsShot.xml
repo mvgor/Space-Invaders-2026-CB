@@ -2,13 +2,13 @@
 <!DOCTYPE log SYSTEM "logger.dtd">
 <log>
 <record>
-  <date>2026-12-21T11:19:12.076050900Z</date>
-  <millis>1797851952076</millis>
-  <nanos>50900</nanos>
-  <sequence>4</sequence>
+  <date>2026-12-21T11:55:52.888569700Z</date>
+  <millis>1797854152888</millis>
+  <nanos>569700</nanos>
+  <sequence>0</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>space_invaders.sprites.Shot</class>
+  <class>SpaceInvaders_Nivel3.space_invaders.sprites.Shot</class>
   <method>&lt;init&gt;</method>
   <thread>1</thread>
   <message>Valores pasados por parámetro:
@@ -20,13 +20,13 @@ y: 0
 </message>
 </record>
 <record>
-  <date>2026-12-21T11:19:12.078619100Z</date>
-  <millis>1797851952078</millis>
-  <nanos>619100</nanos>
-  <sequence>5</sequence>
+  <date>2026-12-21T11:55:52.953272300Z</date>
+  <millis>1797854152953</millis>
+  <nanos>272300</nanos>
+  <sequence>1</sequence>
   <logger>SpaceInvaders_Nivel4.LoggerSingleton</logger>
   <level>INFO</level>
-  <class>space_invaders.sprites.Shot</class>
+  <class>SpaceInvaders_Nivel3.space_invaders.sprites.Shot</class>
   <method>&lt;init&gt;</method>
   <thread>1</thread>
   <message>Estado del shot después de ejecutar initShot:
