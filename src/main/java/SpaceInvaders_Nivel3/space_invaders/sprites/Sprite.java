@@ -1,4 +1,4 @@
-package space_invaders.sprites;
+package SpaceInvaders_Nivel3.space_invaders.sprites;
 
 import java.awt.Image;
 

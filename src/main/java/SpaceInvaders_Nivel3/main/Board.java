@@ -1,9 +1,9 @@
-package main;
+package SpaceInvaders_Nivel3.main;
 
 import SpaceInvaders_Nivel4.LoggerSingleton;
-import space_invaders.sprites.Alien;
-import space_invaders.sprites.Player;
-import space_invaders.sprites.Shot;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Alien;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Shot;
 
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
@@ -118,17 +118,17 @@ public class Board extends JPanel {
      * {@summary Inicializa una nueva partida del juego.}
      * 
      * <p>Este método configura todos los elementos necesarios para comenzar una partida,
-     * creando una formación de aliens usando {@link main.Commons#ALIEN_ROWS} filas y 
-     * {@link main.Commons#ALIEN_COLUMNS} columnas, posicionados desde 
-     * {@link main.Commons#ALIEN_INIT_X} y {@link main.Commons#ALIEN_INIT_Y} con 
-     * separación de {@link main.Commons#ALIEN_SEPARATOR} píxeles entre ellos.</p>
+     * creando una formación de aliens usando {@link Commons#ALIEN_ROWS} filas y
+     * {@link Commons#ALIEN_COLUMNS} columnas, posicionados desde
+     * {@link Commons#ALIEN_INIT_X} y {@link Commons#ALIEN_INIT_Y} con
+     * separación de {@link Commons#ALIEN_SEPARATOR} píxeles entre ellos.</p>
      * 
      * <p>También inicializa el jugador en su posición inicial y prepara el sistema de disparos.</p>
      * 
-     * <dl class="notes"><dt>Postcondición:</dt> <dd>Se crea una lista de objetos {@link space_invaders.sprites.Alien} 
-     * organizados en matriz ({@link main.Commons#ALIEN_ROWS} x {@link main.Commons#ALIEN_COLUMNS}), 
-     * un objeto {@link space_invaders.sprites.Player} posicionado correctamente, y un objeto 
-     * {@link space_invaders.sprites.Shot} inicializado. Todos los elementos quedan listos para la interacción.</dd></dl>
+     * <dl class="notes"><dt>Postcondición:</dt> <dd>Se crea una lista de objetos {@link Alien}
+     * organizados en matriz ({@link Commons#ALIEN_ROWS} x {@link Commons#ALIEN_COLUMNS}),
+     * un objeto {@link Player} posicionado correctamente, y un objeto
+     * {@link Shot} inicializado. Todos los elementos quedan listos para la interacción.</dd></dl>
      */
     private void gameInit() {
         StringBuilder sb = new StringBuilder();
@@ -320,15 +320,15 @@ public class Board extends JPanel {
      * 
      * <p>Gestiona la lógica de finalización del juego modificando el estado `inGame` 
      * si es necesario.Este método verifica las condiciones de victoria cuando el número de aliens 
-     * eliminados alcanza {@link main.Commons#NUMBER_OF_ALIENS_TO_DESTROY}, finalizando 
+     * eliminados alcanza {@link Commons#NUMBER_OF_ALIENS_TO_DESTROY}, finalizando
      * el juego con el mensaje "<code>Game won!</code>". También coordina la 
-     * ejecución secuencial de los métodos de actualización: {@link space_invaders.sprites.Player#act()}, 
+     * ejecución secuencial de los métodos de actualización: {@link Player#act()},
      * {@link #update_shots()}, {@link #update_aliens()}, y {@link #update_bomb()}.</p>
      * 
      * <dl class="notes"><dt>Postcondición:</dt> <dd>Se ejecutan los métodos de actualización 
-     * {@link space_invaders.sprites.Player#act()}, {@link #update_shots()}, {@link #update_aliens()}, 
+     * {@link Player#act()}, {@link #update_shots()}, {@link #update_aliens()},
      * y {@link #update_bomb()} en orden. Si se destruyen todos los aliens requeridos 
-     * ({@link main.Commons#NUMBER_OF_ALIENS_TO_DESTROY}), el juego se marca como finalizado, 
+     * ({@link Commons#NUMBER_OF_ALIENS_TO_DESTROY}), el juego se marca como finalizado,
      * y se establece el mensaje "<code>Game won!</code>".</dd></dl>
      */
     private void update() {
@@ -404,9 +404,9 @@ public class Board extends JPanel {
      * {@summary Gestiona el movimiento y las colisiones de los disparos del jugador.}
      * 
      * <p>Este método actualiza la posición vertical de los disparos activos 
-     * (recto hacia arriba dependiendo de {@link main.Commons#SHOT_SPEED}), detecta 
-     * colisiones con aliens usando las dimensiones {@link main.Commons#ALIEN_WIDTH} y 
-     * {@link main.Commons#ALIEN_HEIGHT}, y elimina disparos que salen del área de juego.
+     * (recto hacia arriba dependiendo de {@link Commons#SHOT_SPEED}), detecta
+     * colisiones con aliens usando las dimensiones {@link Commons#ALIEN_WIDTH} y
+     * {@link Commons#ALIEN_HEIGHT}, y elimina disparos que salen del área de juego.
      * Cuando se detecta una colisión, se activa la secuencia de destrucción del alien 
      * y se incrementa el contador de eliminaciones.</p>
      * 
@@ -414,9 +414,9 @@ public class Board extends JPanel {
      * el límite superior. El sistema verifica continuamente las colisiones entre 
      * disparos visibles y aliens visibles.</p>
      * 
-     * <dl class="notes"><dt>Postcondición:</dt> <dd>Los disparos {@link space_invaders.sprites.Shot} 
+     * <dl class="notes"><dt>Postcondición:</dt> <dd>Los disparos {@link Shot}
      * visibles avanzan verticalmente hacia arriba. Si un disparo colisiona con un 
-     * {@link space_invaders.sprites.Alien} visible, el alien se marca como destruido, 
+     * {@link Alien} visible, el alien se marca como destruido,
      * cambia su imagen a explosión (<span class="alert-small">⛔🧪</span> no necesario evaluar este resultado), y se incrementa el contador `deaths`. 
      * Los disparos que salen del tablero por arriba se eliminan.</dd></dl>
      */
@@ -463,22 +463,22 @@ public class Board extends JPanel {
      * {@summary Controla el movimiento y comportamiento de la formación de aliens.}
      * 
      * <p>Este método gestiona el desplazamiento horizontal de los aliens y detecta 
-     * cuando alcanzan los bordes del tablero definidos por {@link main.Commons#BORDER_LEFT} 
-     * y {@link main.Commons#BORDER_RIGHT}. Al alcanzar un borde, todos los aliens 
-     * descienden una distancia {@link main.Commons#GO_DOWN} y cambian de dirección 
+     * cuando alcanzan los bordes del tablero definidos por {@link Commons#BORDER_LEFT}
+     * y {@link Commons#BORDER_RIGHT}. Al alcanzar un borde, todos los aliens
+     * descienden una distancia {@link Commons#GO_DOWN} y cambian de dirección
      * horizontal (dirección = -1 izquierda, dirección = 1 derecha).</p>
      * 
      * <p>También verifica si los aliens han alcanzado el límite inferior del tablero 
-     * usando {@link main.Commons#GROUND} y {@link main.Commons#ALIEN_HEIGHT}, 
+     * usando {@link Commons#GROUND} y {@link Commons#ALIEN_HEIGHT},
      * finalizando el juego con el mensaje "<code>Invasion!</code>" en caso afirmativo.</p>
      * 
-     * <dl class="notes"><dt>Postcondición:</dt> <dd>Todos los {@link space_invaders.sprites.Alien} 
-     * visibles ejecutan su método {@link space_invaders.sprites.Alien#act(int)} con la 
+     * <dl class="notes"><dt>Postcondición:</dt> <dd>Todos los {@link Alien}
+     * visibles ejecutan su método {@link Alien#act(int)} con la
      * dirección actual. Si alcanzan los bordes laterales del tablero 
-     * ({@link main.Commons#BORDER_LEFT} o {@link main.Commons#BORDER_RIGHT}), 
-     * la dirección se invierte y todos los aliens descienden {@link main.Commons#GO_DOWN} 
+     * ({@link Commons#BORDER_LEFT} o {@link Commons#BORDER_RIGHT}),
+     * la dirección se invierte y todos los aliens descienden {@link Commons#GO_DOWN}
      * píxeles. Si algún alien supera el límite inferior (calculado con 
-     * {@link main.Commons#GROUND} + {@link main.Commons#ALIEN_HEIGHT}), 
+     * {@link Commons#GROUND} + {@link Commons#ALIEN_HEIGHT}),
      * el juego termina estableciendo el mensaje "Invasion!".</dd></dl>
      */
     private void update_aliens(){
@@ -533,26 +533,26 @@ public class Board extends JPanel {
      * 
      * <p>Este método controla el sistema de bombardeo de los aliens, generando aleatoriamente 
      * bombas mediante un número aleatorio en el rango 0-14 (bound 15) comparado con 
-     * {@link main.Commons#CHANCE}. Las bombas se crean únicamente si el alien no tiene 
+     * {@link Commons#CHANCE}. Las bombas se crean únicamente si el alien no tiene
      * una bomba activa (bomba destruida) desde la posición actual de aliens visibles 
-     * y descienden verticalmente hacia el jugador con velocidad {@link main.Commons#BOMB_SPEED}. 
-     * Detecta colisiones con el jugador usando las dimensiones {@link main.Commons#PLAYER_WIDTH} 
-     * y {@link main.Commons#PLAYER_HEIGHT}.</p>
+     * y descienden verticalmente hacia el jugador con velocidad {@link Commons#BOMB_SPEED}.
+     * Detecta colisiones con el jugador usando las dimensiones {@link Commons#PLAYER_WIDTH}
+     * y {@link Commons#PLAYER_HEIGHT}.</p>
      * 
      * <p>Las bombas que alcanzan el límite inferior del tablero (calculado con 
-     * {@link main.Commons#GROUND} y {@link main.Commons#BOMB_HEIGHT}) se destruyen 
+     * {@link Commons#GROUND} y {@link Commons#BOMB_HEIGHT}) se destruyen
      * automáticamente. Cuando una bomba impacta al jugador, se activa la secuencia 
      * de destrucción del jugador.</p>
      * 
-     * <dl class="notes"><dt>Postcondición:</dt> <dd>Para cada {@link space_invaders.sprites.Alien}, 
-     * se evalúa aleatoriamente (random 0-14 vs {@link main.Commons#CHANCE}) la creación de 
-     * {@link space_invaders.sprites.Alien.Bomb bombas} solo si no tiene bomba activa. 
-     * Las bombas activas descienden verticalmente a velocidad {@link main.Commons#BOMB_SPEED} 
-     * píxeles por ciclo. Si una bomba colisiona con el {@link space_invaders.sprites.Player} visible, 
+     * <dl class="notes"><dt>Postcondición:</dt> <dd>Para cada {@link Alien},
+     * se evalúa aleatoriamente (random 0-14 vs {@link Commons#CHANCE}) la creación de
+     * {@link Alien.Bomb bombas} solo si no tiene bomba activa.
+     * Las bombas activas descienden verticalmente a velocidad {@link Commons#BOMB_SPEED}
+     * píxeles por ciclo. Si una bomba colisiona con el {@link Player} visible,
      * el jugador se marca como destruido y cambia su imagen a explosión 
      * (<span class="alert-small">⛔🧪</span> no necesario evaluar este resultado). 
-     * Las bombas que alcanzan el suelo (límite calculado con {@link main.Commons#GROUND} - 
-     * {@link main.Commons#BOMB_HEIGHT}) se marcan como destruidas.</dd></dl>
+     * Las bombas que alcanzan el suelo (límite calculado con {@link Commons#GROUND} -
+     * {@link Commons#BOMB_HEIGHT}) se marcan como destruidas.</dd></dl>
      */
     private void update_bomb(){
         var generator = new Random();

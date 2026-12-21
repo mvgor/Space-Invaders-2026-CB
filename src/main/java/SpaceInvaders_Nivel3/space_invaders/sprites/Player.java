@@ -1,6 +1,6 @@
-package space_invaders.sprites;
+package SpaceInvaders_Nivel3.space_invaders.sprites;
 
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Commons;
 
 import javax.swing.ImageIcon;
 import java.awt.event.KeyEvent;
@@ -27,8 +27,8 @@ public class Player extends Sprite {
      * {@summary Configura el estado inicial del jugador.}
      * 
      * Este método prepara al jugador para participar en el juego, asignándole una ubicación
-     * en el centro de la pantalla ({@link main.Commons#BOARD_WIDTH}) y 10 pixeles por encima 
-     * del suelo ({@link main.Commons#GROUND}).
+     * en el centro de la pantalla ({@link Commons#BOARD_WIDTH}) y 10 pixeles por encima
+     * del suelo ({@link Commons#GROUND}).
      */
     private void initPlayer() {
 

@@ -1,4 +1,4 @@
-package main;
+package SpaceInvaders_Nivel3.main;
 /**
  * {@summary <span class="alert-small">⛔🧪 </span> Clase de constantes del juego Space Invaders}
  * En esta clase se definen las constantes utilizadas en el juego, como las dimensiones del tablero,

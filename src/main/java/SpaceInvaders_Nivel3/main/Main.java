@@ -1,4 +1,4 @@
-package main;
+package SpaceInvaders_Nivel3.main;
 
 import java.awt.EventQueue;
 import javax.swing.JFrame;

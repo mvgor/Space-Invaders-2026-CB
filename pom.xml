@@ -90,7 +90,7 @@
         <configuration>
            <archive>
               <manifest>
-                 <mainClass>main.Main</mainClass>
+                 <mainClass>SpaceInvaders_Nivel3.main.Main</mainClass>
               </manifest>
            </archive>
         </configuration>

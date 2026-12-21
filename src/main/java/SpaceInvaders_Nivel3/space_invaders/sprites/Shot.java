@@ -1,4 +1,4 @@
-package space_invaders.sprites;
+package SpaceInvaders_Nivel3.space_invaders.sprites;
 
 import SpaceInvaders_Nivel4.LoggerSingleton;
 

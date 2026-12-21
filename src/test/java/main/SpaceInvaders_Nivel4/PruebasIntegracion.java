@@ -1,15 +1,11 @@
 package main.SpaceInvaders_Nivel4;
-import main.Board;
+import SpaceInvaders_Nivel3.main.Board;
 import org.junit.Test;
-import space_invaders.sprites.Shot;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Shot;
 
 import javax.swing.*;
-import java.io.IOException;
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.logging.Level;
-import java.util.logging.*;
 
 public class PruebasIntegracion {
 

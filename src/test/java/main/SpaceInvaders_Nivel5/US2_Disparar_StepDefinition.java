@@ -2,11 +2,11 @@ package main.SpaceInvaders_Nivel5;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import main.Board;
+import SpaceInvaders_Nivel3.main.Board;
 
-import space_invaders.sprites.Player;
-import space_invaders.sprites.Shot;
-import space_invaders.sprites.Sprite;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Shot;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Sprite;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -48,7 +48,7 @@ public class US2_Disparar_StepDefinition {
         int keyCode = KeyEvent.VK_SPACE;
         KeyEvent event = new KeyEvent(dummyComponent, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, keyCode, KeyEvent.CHAR_UNDEFINED);
 
-        Class<?> tAdapter = Class.forName("main.Board$TAdapter");
+        Class<?> tAdapter = Class.forName("SpaceInvaders_Nivel3.main.Board$TAdapter");
         Constructor<?> ctor = tAdapter.getDeclaredConstructor(Board.class);
         ctor.setAccessible(true);
         Object objTAdapter = ctor.newInstance(board);

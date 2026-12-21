@@ -1,8 +1,8 @@
 package main.SpaceInvaders_Nivel2;
 
 import org.junit.Test;
-import space_invaders.sprites.Player;
-import space_invaders.sprites.Sprite;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Sprite;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;

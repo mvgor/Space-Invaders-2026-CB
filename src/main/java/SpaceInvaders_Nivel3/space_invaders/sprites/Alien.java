@@ -1,6 +1,6 @@
-package space_invaders.sprites;
+package SpaceInvaders_Nivel3.space_invaders.sprites;
 
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Commons;
 
 import javax.swing.ImageIcon;
 

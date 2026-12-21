@@ -1,12 +1,12 @@
 package main.SpaceInvaders_Nivel1;
 
-import main.Board;
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Board;
+import SpaceInvaders_Nivel3.main.Commons;
 import org.junit.jupiter.api.Test;
-import space_invaders.sprites.Alien;
-import space_invaders.sprites.Player;
-import space_invaders.sprites.Shot;
-import space_invaders.sprites.Sprite;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Alien;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Shot;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Sprite;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

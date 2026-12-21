@@ -1,8 +1,8 @@
 package main.SpaceInvaders_Nivel2;
 
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Commons;
 import org.junit.jupiter.api.Test;
-import space_invaders.sprites.Alien;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Alien;
 
 import static org.junit.Assert.assertEquals;
 

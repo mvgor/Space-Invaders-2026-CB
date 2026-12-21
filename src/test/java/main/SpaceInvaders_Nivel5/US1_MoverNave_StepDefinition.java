@@ -2,9 +2,9 @@ package main.SpaceInvaders_Nivel5;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
 import java.awt.event.KeyEvent;
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Commons;
 
 
 import java.awt.*;

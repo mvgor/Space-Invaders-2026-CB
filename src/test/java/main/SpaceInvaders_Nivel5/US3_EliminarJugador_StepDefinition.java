@@ -3,9 +3,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import space_invaders.sprites.Alien;
-import space_invaders.sprites.Player;
-import main.Board;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Alien;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.main.Board;
 
 import java.lang.reflect.Method;
 

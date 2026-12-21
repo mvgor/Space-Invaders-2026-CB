@@ -1,11 +1,11 @@
 package main.SpaceInvaders_Nivel1;
 
-import main.Commons;
+import SpaceInvaders_Nivel3.main.Commons;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import space_invaders.sprites.Player;
-import space_invaders.sprites.Sprite;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Player;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Sprite;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;

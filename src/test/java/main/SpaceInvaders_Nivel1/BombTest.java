@@ -3,8 +3,8 @@ package main.SpaceInvaders_Nivel1;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import space_invaders.sprites.Alien;
-import space_invaders.sprites.Sprite;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Alien;
+import SpaceInvaders_Nivel3.space_invaders.sprites.Sprite;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
