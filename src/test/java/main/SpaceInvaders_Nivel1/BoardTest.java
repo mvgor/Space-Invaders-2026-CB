@@ -256,26 +256,6 @@ public class BoardTest {
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
 
-            /*
-            listaAliens.get(0).setX(0 + Commons.ALIEN_WIDTH);
-            int y = listaAliens.get(0).getY();
-
-            int direccion = board.getDirection();
-            metodo.invoke(board);
-
-            boolean baja = true;
-
-            for (Alien alien : listaAliens) {
-                if (alien.getY() != y + 15) {
-                    baja = false;
-                    break;
-                }
-            }
-            assertEquals(true, baja, "Los aliens no descendieron");
-            assertNotEquals(board.getDirection(), direccion, "La dirección no ha cambiado");
-
-             */
-
             Field dirField = Board.class.getDeclaredField("direction");
             dirField.setAccessible(true);
             dirField.setInt(board, -1);
@@ -351,23 +331,6 @@ public class BoardTest {
             aliens.setAccessible(true);
             List<Alien> listaAliens = (List<Alien>) aliens.get(board);
 
-            /*
-            listaAliens.get(0).setX(Commons.BOARD_WIDTH - Commons.ALIEN_WIDTH);
-            int y = listaAliens.get(0).getY();
-
-            int direccion = board.getDirection();
-            metodo.invoke(board);
-            boolean baja = true;
-            for (Alien alien : listaAliens) {
-                if (alien.getY() != y + 15) {
-                    baja = false;
-                    break;
-                }
-            }
-
-            assertEquals(true, baja, "Los aliens no descendieron");
-            assertNotEquals(board.getDirection(), direccion, "La dirección no ha cambiado");
-             */
             Field dirField = Board.class.getDeclaredField("direction");
             dirField.setAccessible(true);
             dirField.setInt(board, 1);
@@ -572,7 +535,7 @@ public class BoardTest {
             player = board.getPlayer();
             bomb = alien.getBomb();
             bomb.setX(player.getX());
-            bomb.setY(player.getY()); //Con colision con player TODO: PREGUNTAR A ELVIRA
+            bomb.setY(player.getY()); //Con colision con player
             bomb.setDestroyed(false);
 
             metodo.invoke(board);
