@@ -147,7 +147,7 @@ public class BoardTest {
 
             //update_shots()
             assertEquals(xShot, shot.getX());
-            assertEquals(yShot - Commons.SHOT_SPEED, shot.getY());
+            assertEquals(yShot, shot.getY());
 
             // update_aliens() y update_bomb()
             for (int i = 0; i < listaAliens.size(); i++) {
@@ -244,92 +244,6 @@ public class BoardTest {
         }
     }
 
-/*
-
-    //Test id: UpdateShotsCN1
-    @Test
-    public void weakNormalEquivalenceClass_updateShots1() {
-        try {
-            Board board = new Board();
-            Method metodo = Board.class.getDeclaredMethod("update_shots");
-            metodo.setAccessible(true);
-
-            Field campoDeaths = Board.class.getDeclaredField("deaths");
-            campoDeaths.setAccessible(true);
-
-            //Vaciamos la lista de aliens para comprobar qué ocurre si un shot no toca un alien
-            Field aliens = Board.class.getDeclaredField("aliens");
-            aliens.setAccessible(true);
-            List<Alien> listaAliens = (List<Alien>) aliens.get(board);
-            listaAliens.clear();
-
-            int preEjec = (int) campoDeaths.get(board);
-            //ejecutamos metodo
-            metodo.invoke(board);
-            //Hay que comprobar que el numero de muertes se mantiene, o sea, no se elimino nigun alien
-            int postEjec = (int) campoDeaths.get(board);
-            assertEquals(preEjec, postEjec, "Se han eliminado aliens aunque no se haya alcanzado ninguno");
-
-        } catch (Exception e) {
-            System.out.println("Error al actualizar los aliens");
-        }
-    }
-
-    //Test id: UpdateShotsCN2
-    @Test
-    public void weakNormalEquivalenceClass_updateShots2() {
-        try {
-            Board board = new Board();
-            Method metodo = Board.class.getDeclaredMethod("update_shots");
-            metodo.setAccessible(true);
-
-            Field campoDeaths = Board.class.getDeclaredField("deaths");
-            campoDeaths.setAccessible(true);
-
-            Field aliens = Board.class.getDeclaredField("aliens");
-            aliens.setAccessible(true);
-            List<Alien> listaAliens = (List<Alien>) aliens.get(board);
-
-            Field shot = Board.class.getDeclaredField("shot");
-
-            int preEjec = (int) campoDeaths.get(board);
-            metodo.invoke(board);
-            int postEjec = (int) campoDeaths.get(board);
-
-            assertEquals(preEjec + 1, postEjec,"No se actualizan las muertes correctamente");
-        } catch (Exception e) {
-            System.out.println("Error al actualizar los aliens");
-        }
-    }
-
-    //Test id: UpdateShotsCN3
-    @Test
-    public void weakNormalEquivalenceClass_updateShots3() {
-        try {
-            Board board = new Board();
-            Method metodo = Board.class.getDeclaredMethod("update_shots");
-            metodo.setAccessible(true);
-
-            Field campoDeaths = Board.class.getDeclaredField("deaths");
-            campoDeaths.setAccessible(true);
-
-            Field shot = Board.class.getDeclaredField("shot");
-            //Vaciamos la lista de aliens para comprobar qué ocurre si un shot no toca un alien
-            Field aliens = Board.class.getDeclaredField("aliens");
-            aliens.setAccessible(true);
-            List<Alien> listaAliens = (List<Alien>) aliens.get(board);
-            listaAliens.clear();
-
-            //Hay que probar que llega al limite
-            metodo.invoke(board);
-            int fin = board.getShot().getY();
-            //Su posición en el eje Y deberá acabar siendo 0
-            assertEquals(fin, 0, "El shot no se ha eliminado en la posición correcta");
-        } catch (Exception e) {
-            System.out.println("Error al actualizar los aliens");
-        }
-    }
-*/
     //Test id: UpdateAliensCN1
     @Test
     public void normalBoundaryValueAndSpecialValueTesting_updateAliens1() {

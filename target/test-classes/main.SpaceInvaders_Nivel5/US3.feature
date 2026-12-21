@@ -13,10 +13,6 @@ Feature: Eliminación del jugador por una bomba alienígena
   Cuando la bomba entra en contacto con la nave del jugador
   Entonces el jugador es marcado como eliminado y la bomba se desaparece
 
-  CA2: Dado que el jugador ha sido impactado por una bomba
-  Cuando finaliza de actualizar el juego
-  Entonces el estado del jugador pasa a Game Over!
-
   Rule: Colision entre la nave del jugador y una bomba alienígena
 
     Scenario: Bomba impacta con la nave del jugador
